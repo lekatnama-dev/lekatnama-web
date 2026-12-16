@@ -1,0 +1,49 @@
+---
+import { SITE, NAV_LINKS } from '../data/site';
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="/" aria-label={`${SITE.companyName} — Halaman Utama`}>
+      <img src={SITE.logoPath} alt={SITE.companyName} width="162" height="40" />
+    </a>
+
+    <nav class="desktop-nav" aria-label="Navigasi Utama">
+      {NAV_LINKS.map((item) => {
+        const isCurrent =
+          item.href === '/'
+            ? currentPath === '/'
+            : currentPath === item.href || currentPath.startsWith(`${item.href}/`);
+        const isPandaiBuka = item.href === '/pandai-buka';
+        return (
+          <a
+            href={item.href}
+            aria-current={isCurrent ? 'page' : undefined}
+            class={isPandaiBuka ? 'nav-highlight' : undefined}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <details class="mobile-nav">
+      <summary aria-label="Buka menu navigasi">Menu</summary>
+      <nav class="mobile-nav-panel" aria-label="Navigasi Mudah Alih">
+        {NAV_LINKS.map((item) => {
+          const isCurrent =
+            item.href === '/'
+              ? currentPath === '/'
+              : currentPath === item.href || currentPath.startsWith(`${item.href}/`);
+          return (
+            <a href={item.href} aria-current={isCurrent ? 'page' : undefined}>
+              {item.label}
+            </a>
+          );
+        })}
+      </nav>
+    </details>
+  </div>
+</header>

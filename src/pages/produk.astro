@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { PANDAI_BUKA, FUTURE_PRODUCTS } from '../data/site';
+---
+
+<BaseLayout
+  title="Produk LEKAT NAMA Enterprise"
+  description="Pameran rasmi produk LEKAT NAMA Enterprise: Pandai Buka sebagai produk pembangunan aktif serta perancangan masa hadapan ekosistem automasi PKS."
+>
+  <section class="section section-navy">
+    <div class="container-narrow">
+      <span class="eyebrow">Pameran Produk Rasmi</span>
+      <h1>Produk &amp; Inisiatif Teknologi</h1>
+      <p class="lead">
+        Ketelusan status produk adalah keutamaan kami. <strong>Pandai Buka</strong> ialah
+        satu-satunya produk yang sedang dibangunkan secara aktif pada masa ini.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Fokus Pembangunan Aktif</span>
+        <h2>Pandai Buka</h2>
+      </div>
+      <ProductCard product={PANDAI_BUKA} />
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Hala Tuju Jangka Panjang</span>
+        <h2>Perancangan Produk Masa Hadapan (Belum Tersedia Secara Komersial)</h2>
+        <p>
+          Inisiatif di bawah merupakan peta hala tuju automasi PKS oleh LEKAT NAMA Enterprise.
+          Tiada tarikh pelancaran, harga atau langganan dibuka buat masa ini.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        {FUTURE_PRODUCTS.map((item) => (
+          <ProductCard product={item} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

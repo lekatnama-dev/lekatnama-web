@@ -1,0 +1,22 @@
+{
+  "name": "lekatnama-web",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Laman web pemasaran rasmi LEKAT NAMA Enterprise dan Pandai Buka",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro check && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^4.2.0",
+    "@astrojs/sitemap": "^3.3.0",
+    "astro": "^5.7.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.0"
+  }
+}

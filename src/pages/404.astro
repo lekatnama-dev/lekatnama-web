@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Halaman Tidak Ditemui (404)"
+  description="Maaf, halaman yang anda cari tidak ditemui di laman web LEKAT NAMA Enterprise."
+  noindex={true}
+>
+  <section class="section">
+    <div class="container-narrow" style="text-align: center; padding-block: 3rem;">
+      <span class="eyebrow">Ralat 404</span>
+      <h1>Halaman Tidak Ditemui</h1>
+      <p class="lead">
+        Maaf, pautan yang anda layari mungkin telah dipindahkan atau tidak lagi wujud. Sila kembali
+        ke halaman utama atau terokai Pandai Buka.
+      </p>
+      <div class="btn-group" style="justify-content: center;">
+        <a class="btn btn-navy" href="/">Kembali ke Utama</a>
+        <a class="btn btn-primary" href="/pandai-buka">Lihat Pandai Buka</a>
+        <a class="btn btn-outline" href="/blog">Baca Blog</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

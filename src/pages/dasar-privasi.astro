@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Draf Dasar Privasi"
+  description="Draf Dasar Privasi LEKAT NAMA Enterprise (lekatnama.com) selaras prinsip PDPA Malaysia, tanpa pengumpulan data peribadi kanak-kanak."
+>
+  <section class="section">
+    <div class="container-narrow prose">
+      <div class="draft-banner" role="note">
+        <strong>Status Dokumen: DRAF PRA-PELANCARAN.</strong> Draf dasar privasi ini disediakan bagi
+        fasa pratonton laman web MVP dan tertakluk kepada semakan serta kelulusan muktamad pemilik
+        sebelum sebarang borang senarai menunggu diaktifkan.
+      </div>
+
+      <span class="badge badge-olive">Privasi &amp; PDPA Malaysia</span>
+      <h1>Dasar Privasi {SITE.companyName} (Draf)</h1>
+      <p><strong>Tarikh Draf:</strong> 16 Disember 2026</p>
+
+      <h2>1. Komitmen Privasi Kami</h2>
+      <p>
+        {SITE.companyName} menghormati privasi pelawat laman web <code>lekatnama.com</code> dan
+        komited mematuhi prinsip perlindungan data peribadi di bawah Akta Perlindungan Data Peribadi
+        2010 (PDPA) Malaysia.
+      </p>
+
+      <h2>2. Tiada Pengumpulan Data Peribadi Kanak-Kanak</h2>
+      <p>
+        Walaupun aplikasi <strong>Pandai Buka</strong> direka untuk menyokong pembelajaran
+        kanak-kanak berumur 7 hingga 12 tahun, laman web pemasaran ini ditujukan khusus kepada
+        <strong>ibu bapa, penjaga dan pengguna dewasa</strong>. Kami tidak mengumpul nama, umur,
+        gambar, atau sebarang maklumat peribadi kanak-kanak melalui laman web ini.
+      </p>
+
+      <h2>3. Data Yang Dikumpul Pada Fasa MVP Semasa</h2>
+      <ul>
+        <li>
+          <strong>Borang Senarai Menunggu:</strong> Belum diaktifkan. Tiada data peribadi dikumpul
+          melalui borang pada laman web ini buat masa ini.
+        </li>
+        <li>
+          <strong>Analitik Laman Web:</strong> Apabila diaktifkan pada pelancaran rasmi, kami
+          bercadang menggunakan <em>Cloudflare Web Analytics</em> yang bersifat bebas kuki
+          (<em>cookie-free</em>) dan hanya mengukur statistik prestasi laman secara agregat tanpa
+          menjejaki identiti individu.
+        </li>
+        <li>
+          <strong>Komunikasi E-mel Sukarela:</strong> Jika anda menghubungi kami secara sukarela
+          melalui e-mel rasmi <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, maklumat tersebut
+          hanya digunakan untuk membalas pertanyaan anda.
+        </li>
+      </ul>
+
+      <h2>4. Hak Pengguna &amp; Pertanyaan Privasi</h2>
+      <p>
+        Sekiranya anda mempunyai sebarang pertanyaan berkaitan privasi atau ingin meminta pemadaman
+        rekod e-mel pertanyaan yang pernah dihantar, sila hubungi kami di
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

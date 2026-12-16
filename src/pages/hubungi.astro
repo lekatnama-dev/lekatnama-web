@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Hubungi LEKAT NAMA Enterprise"
+  description="Saluran komunikasi rasmi LEKAT NAMA Enterprise bagi pertanyaan umum, kerjasama pendidikan, dan maklumat berkaitan Pandai Buka."
+>
+  <section class="section section-navy">
+    <div class="container-narrow">
+      <span class="eyebrow">Hubungi Kami</span>
+      <h1>Saluran Komunikasi Rasmi</h1>
+      <p class="lead">
+        Mempunyai pertanyaan mengenai <strong>{SITE.companyName}</strong> atau perkembangan
+        <strong>Pandai Buka</strong>? Hubungi kami melalui saluran e-mel rasmi di bawah.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow">
+      <div class="grid-2">
+        <article class="card">
+          <span class="badge badge-olive">E-mel Rasmi</span>
+          <h2>Pertanyaan Umum &amp; Pandai Buka</h2>
+          <p>
+            Untuk pertanyaan ibu bapa, maklum balas awal, atau peluang kerjasama pendidikan di
+            Malaysia:
+          </p>
+          <p style="font-size: 1.08rem; font-weight: 800; color: var(--navy-900);">
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </p>
+          <p style="font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 0;">
+            Semua komunikasi diurus melalui infrastruktur e-mel rasmi Google Workspace LEKAT NAMA Enterprise.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-future">Maklumat Organisasi</span>
+          <h2>{SITE.companyName}</h2>
+          <ul class="clean-list" style="margin-bottom: 0;">
+            <li><strong>Slogan:</strong> {SITE.slogan}</li>
+            <li><strong>Pasaran Utama:</strong> Malaysia</li>
+            <li><strong>Laman Web:</strong> lekatnama.com</li>
+            <li><strong>Fokus Produk Semasa:</strong> Pandai Buka (Dalam Pembangunan)</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

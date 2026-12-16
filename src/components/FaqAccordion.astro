@@ -1,0 +1,25 @@
+---
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  title?: string;
+  items: FaqItem[];
+}
+
+const { title = 'Soalan Lazim (FAQ)', items } = Astro.props;
+---
+
+<section aria-label={title} style="margin-top: 2.25rem;">
+  <h2>{title}</h2>
+  <div class="faq-list">
+    {items.map((item) => (
+      <details class="faq-item">
+        <summary>{item.question}</summary>
+        <div class="faq-answer">{item.answer}</div>
+      </details>
+    ))}
+  </div>
+</section>

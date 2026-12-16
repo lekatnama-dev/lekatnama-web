@@ -1,0 +1,28 @@
+# Dasar Crawler LEKAT NAMA Enterprise (lekatnama.com)
+# Membezakan pengindeksan carian, AI retrieval, dan AI training (LN-004)
+
+User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+Sitemap: https://lekatnama.com/sitemap-index.xml

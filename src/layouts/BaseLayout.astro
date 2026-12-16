@@ -1,0 +1,36 @@
+---
+import SEOHead from '../components/SEOHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+import { SITE } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalUrl?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  noindex?: boolean;
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  schemas?: Record<string, unknown>[];
+}
+
+const props = Astro.props;
+---
+
+<!doctype html>
+<html lang={SITE.language}>
+  <head>
+    <SEOHead {...props} />
+  </head>
+  <body>
+    <a class="skip-link" href="#kandungan-utama">Langkau ke kandungan utama</a>
+    <Header />
+    <main id="kandungan-utama">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

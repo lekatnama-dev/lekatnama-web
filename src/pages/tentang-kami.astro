@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Tentang LEKAT NAMA Enterprise"
+  description="Kenali LEKAT NAMA Enterprise — pembangun teknologi, perisian dan automasi Malaysia dengan slogan Lebarkan Ningrat! serta produk keutamaan Pandai Buka."
+>
+  <section class="section section-navy">
+    <div class="container-narrow">
+      <span class="eyebrow">{SITE.slogan}</span>
+      <h1>Tentang LEKAT NAMA Enterprise</h1>
+      <p class="lead">
+        LEKAT NAMA Enterprise ialah syarikat pembangunan teknologi, perisian dan automasi yang
+        berpangkalan di Malaysia. Kami membina produk digital yang telus, mesra pengguna dan
+        memberi manfaat langsung kepada keluarga serta usahawan tempatan.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-3">
+        <article class="card">
+          <span class="badge badge-olive">Prinsip 01</span>
+          <h3>Pembangunan Berfokus</h3>
+          <p>
+            Kami mengutamakan kualiti berbanding kuantiti. Seluruh tumpuan kejuruteraan semasa
+            ditumpukan kepada penyempurnaan <strong>Pandai Buka</strong> sebelum melangkah ke
+            produk seterusnya.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-olive">Prinsip 02</span>
+          <h3>Privasi &amp; Kepercayaan</h3>
+          <p>
+            Setiap reka bentuk produk dan laman web menerapkan prinsip <em>privacy-by-design</em>,
+            terutamanya larangan tegas mengumpul data peribadi kanak-kanak pada platform pemasaran.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-olive">Prinsip 03</span>
+          <h3>Berteraskan Konteks Malaysia</h3>
+          <p>
+            Daripada keselarasan kurikulum <strong>KSSR</strong> hingga bahasa pengantar Bahasa
+            Melayu Malaysia yang semula jadi, penyelesaian kami dibina untuk keperluan sebenar
+            masyarakat tempatan.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container-narrow">
+      <h2>Identiti &amp; Pengasas</h2>
+      <p>
+        Diasaskan oleh <strong>{SITE.founder}</strong>, LEKAT NAMA Enterprise membawa semangat
+        <strong>{SITE.slogan}</strong> — mengangkat martabat pembangun teknologi tempatan melalui
+        hasil kerja yang profesional, inovatif dan berwawasan.
+      </p>
+      <div class="btn-group">
+        <a class="btn btn-navy" href="/pandai-buka">Lihat Produk Aktif: Pandai Buka</a>
+        <a class="btn btn-outline" href="/hubungi">Hubungi Kami</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

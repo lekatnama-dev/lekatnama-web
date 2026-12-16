@@ -1,0 +1,12 @@
+PANDUAN ASET LOGO — LEKAT NAMA ENTERPRISE
+
+1. Logo Pandai Buka (Sudah Sedia):
+   - pb-icon.png      : Ikon rasmi Pandai Buka (untuk Navbar, kad produk, lencana UI)
+   - pb-full-logo.png : Logo penuh maskot Pandai Buka (untuk Hero halaman /pandai-buka)
+
+2. Logo Korporat LEKAT NAMA Enterprise (Ruang Letak Sementara):
+   - Fail semasa: public/images/lekatnama-logo.svg
+   - Cara ganti dengan logo rasmi anda:
+     a) Jika logo rasmi anda berformat SVG: gantikan terus fail `public/images/lekatnama-logo.svg`.
+     b) Jika logo rasmi anda berformat PNG lutsinar: muat naik sebagai `public/images/lekatnama-logo.png`,
+        kemudian tukar nilai `logoPath` dalam `src/data/site.ts` kepada `/images/lekatnama-logo.png`.

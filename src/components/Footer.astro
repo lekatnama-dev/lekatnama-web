@@ -1,0 +1,46 @@
+---
+import { SITE } from '../data/site';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">{SITE.companyName}</div>
+        <div class="footer-slogan">{SITE.slogan}</div>
+        <p style="color: #cbd5e1; font-size: 0.93rem; max-width: 360px;">
+          Pembangunan teknologi, perisian dan automasi Malaysia. Fokus pembangunan aktif semasa:
+          <strong style="color: #ffffff;">Pandai Buka</strong> (<em>Cinta Masa . Cipta Sarjana</em>).
+        </p>
+      </div>
+
+      <div>
+        <div class="footer-heading">Pautan Utama</div>
+        <ul class="footer-links">
+          <li><a href="/">Utama</a></li>
+          <li><a href="/tentang-kami">Tentang Kami</a></li>
+          <li><a href="/produk">Produk</a></li>
+          <li><a href="/pandai-buka">Pandai Buka</a></li>
+          <li><a href="/blog">Blog Pendidikan</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-heading">Maklumat &amp; Privasi</div>
+        <ul class="footer-links">
+          <li><a href="/hubungi">Hubungi Kami</a></li>
+          <li><a href="/dasar-privasi">Dasar Privasi (Draf)</a></li>
+          <li><a href="/pandai-buka#senarai-menunggu">Senarai Menunggu Pandai Buka</a></li>
+          <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; {currentYear} {SITE.companyName}. Hak cipta terpelihara.</span>
+      <span>Dibina statik dan ringan untuk keluarga serta usahawan Malaysia.</span>
+    </div>
+  </div>
+</footer>
