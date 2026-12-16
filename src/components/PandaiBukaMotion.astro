@@ -3,6 +3,7 @@ interface StepItem {
   num: string;
   title: string;
   body: string;
+  subjects?: string[];
   detail: string;
   image: string;
   alt: string;
@@ -19,11 +20,18 @@ const steps: StepItem[] = [
   },
   {
     num: '02',
-    title: 'Latihan mikro 10 minit Matematik KSSR.',
-    body: 'Untuk membuka masa skrin, anak melengkapkan sesi latihan ringkas yang menyeronokkan. Fokus MVP awal kami: pengukuhan asas Matematik Tahun 1 hingga Tahun 3 selaras kurikulum KSSR.',
-    detail: 'Operasi asas nombor, tambah, tolak, darab dan bahagi berperingkat.',
+    title: 'Latihan mikro 10 minit untuk 5 subjek teras KSSR.',
+    body: 'Untuk membuka masa skrin, anak melengkapkan sesi latihan ringkas yang menyeronokkan. Pandai Buka merangkumi pengukuhan menyeluruh bagi 5 subjek teras sekolah rendah selaras kurikulum KSSR:',
+    subjects: [
+      'Bahasa Melayu',
+      'English',
+      'Matematik',
+      'Sains',
+      'Pendidikan Islam',
+    ],
+    detail: 'Soalan latihan berperingkat mengikut tahap penguasaan anak berumur 7 hingga 12 tahun.',
     image: '/images/pb-motion-02.webp',
-    alt: 'Ilustrasi 3D simbol matematik tambah, tolak, darab, bahagi dan blok kayu keluar dari skrin telefon',
+    alt: 'Ilustrasi 3D buku terbuka, blok huruf A dan B, simbol tambah, gegelung atom sains serta bintang emas keluar dari skrin telefon pintar Pandai Buka',
   },
   {
     num: '03',
@@ -42,7 +50,7 @@ const steps: StepItem[] = [
       <h2 id="pb-story-heading">Bagaimana Pandai Buka mengubah rutin skrin di rumah</h2>
       <p class="pb-story-lead">
         Tiga langkah kronologi yang menukar konflik peranti harian kepada tabiat ulang kaji yang
-        positif untuk anak berumur 7 hingga 12 tahun.
+        positif merentasi 5 subjek teras untuk anak berumur 7 hingga 12 tahun.
       </p>
     </header>
 
@@ -80,7 +88,7 @@ const steps: StepItem[] = [
         </div>
       </div>
 
-      <!-- Narrative Steps Column (Scrolls on Desktop, Stacked Editorial Story on Mobile) -->
+      <!-- Narrative Steps Column -->
       <ol class="pb-steps-list">
         {steps.map((step, idx) => (
           <li
@@ -102,6 +110,15 @@ const steps: StepItem[] = [
               <span class="pb-step-num pb-tabular">Langkah {step.num} / 03</span>
               <h3>{step.title}</h3>
               <p class="pb-step-body">{step.body}</p>
+
+              {step.subjects && step.subjects.length > 0 && (
+                <ul class="pb-subject-list" aria-label="Senarai 5 subjek teras Pandai Buka">
+                  {step.subjects.map((subj) => (
+                    <li class="pb-subject-chip">{subj}</li>
+                  ))}
+                </ul>
+              )}
+
               <p class="pb-step-detail">{step.detail}</p>
             </div>
           </li>
@@ -148,7 +165,6 @@ const steps: StepItem[] = [
     gap: 2.5rem;
   }
 
-  /* Hidden on mobile; mobile uses inline editorial visuals per step */
   .pb-stage-column {
     display: none;
   }
@@ -210,7 +226,28 @@ const steps: StepItem[] = [
     text-wrap: pretty;
     max-width: 56ch;
     color: var(--ink-secondary);
-    margin-bottom: 0.65rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .pb-subject-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    max-width: 54ch;
+  }
+
+  .pb-subject-chip {
+    background-color: #ffffff;
+    color: var(--navy-900);
+    border: 1px solid rgba(11, 31, 58, 0.16);
+    border-radius: 6px;
+    padding: 0.3rem 0.72rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.3;
   }
 
   .pb-step-detail {
@@ -220,7 +257,6 @@ const steps: StepItem[] = [
     margin-bottom: 0;
   }
 
-  /* Desktop Scrollytelling Layout */
   @media (min-width: 900px) {
     .pb-story-section {
       padding-block: 5.5rem;
@@ -332,7 +368,6 @@ const steps: StepItem[] = [
     }
   }
 
-  /* Accessibility: Respect Reduce Motion */
   @media (prefers-reduced-motion: reduce) {
     .pb-stage-img,
     .pb-progress-dot,

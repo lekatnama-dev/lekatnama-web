@@ -1,12 +1,24 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductCard from '../components/ProductCard.astro';
-import { PANDAI_BUKA, FUTURE_PRODUCTS } from '../data/site';
+import { PANDAI_BUKA, FUTURE_PRODUCTS, type ProductItem } from '../data/site';
+
+const pandaiBukaUpdated: ProductItem = {
+  ...PANDAI_BUKA,
+  summary:
+    'Aplikasi Android Learn-to-Earn yang menggabungkan kawalan ibu bapa dan ganjaran masa skrin pendidikan untuk kanak-kanak berumur 7 hingga 12 tahun, merangkumi 5 subjek teras sekolah rendah selaras kurikulum KSSR.',
+  highlights: [
+    'Konsep Learn-to-Earn: anak menyelesaikan latihan pembelajaran untuk memperoleh masa skrin terurus.',
+    '5 subjek teras KSSR: Bahasa Melayu, English, Matematik, Sains dan Pendidikan Islam.',
+    'Kawalan ibu bapa yang telus bagi membantu membina disiplin digital sihat untuk umur 7–12 tahun.',
+    'Dibangunkan khas untuk platform Android dan konteks keluarga di Malaysia.',
+  ],
+};
 ---
 
 <BaseLayout
   title="Produk LEKAT NAMA Enterprise"
-  description="Pameran rasmi produk LEKAT NAMA Enterprise: Pandai Buka sebagai produk pembangunan aktif serta perancangan masa hadapan ekosistem automasi PKS."
+  description="Pameran rasmi produk LEKAT NAMA Enterprise: Pandai Buka (Bahasa Melayu, English, Matematik, Sains & Pendidikan Islam) serta hala tuju automasi PKS."
 >
   <section class="section section-navy">
     <div class="container-narrow">
@@ -25,7 +37,7 @@ import { PANDAI_BUKA, FUTURE_PRODUCTS } from '../data/site';
         <span class="eyebrow">Fokus Pembangunan Aktif</span>
         <h2>Pandai Buka</h2>
       </div>
-      <ProductCard product={PANDAI_BUKA} />
+      <ProductCard product={pandaiBukaUpdated} />
     </div>
   </section>
 

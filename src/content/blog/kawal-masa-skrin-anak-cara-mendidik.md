@@ -30,7 +30,7 @@ Persetujuan mesti dibuat ketika suasana tenang, bukan ketika anak sedang leka be
 - Apa yang perlu dilakukan apabila tempoh tersebut tamat.
 
 ### 2. Gunakan Konsep "Usaha Dahulu, Ganjaran Kemudian"
-Kanak-kanak berumur 7 hingga 12 tahun sudah mampu memahami hubungan antara usaha dengan hasil. Daripada memberikan masa skrin secara percuma tanpa syarat, jadikan masa skrin sebagai ganjaran selepas mereka melengkapkan sesi ulang kaji ringkas seperti latihan Matematik asas.
+Kanak-kanak berumur 7 hingga 12 tahun sudah mampu memahami hubungan antara usaha dengan hasil. Daripada memberikan masa skrin secara percuma tanpa syarat, jadikan masa skrin sebagai ganjaran selepas mereka melengkapkan sesi ulang kaji ringkas bagi subjek teras sekolah.
 
 ### 3. Pilih Sesi Pembelajaran Ringkas Tetapi Konsisten
 Latihan selama 10 hingga 15 minit setiap hari jauh lebih berkesan daripada memaksa anak belajar berjam-jam pada hujung minggu. Sesi pendek mengekalkan tumpuan dan mengurangkan rasa tertekan.
@@ -42,6 +42,6 @@ Tetapkan waktu tertentu di rumah sebagai zon bebas skrin untuk semua ahli keluar
 
 Berpandukan prinsip **Cinta Masa . Cipta Sarjana**, LEKAT NAMA Enterprise kini sedang membangunkan **Pandai Buka** — sebuah aplikasi Android berkonsepkan *Learn-to-Earn* khusus untuk kanak-kanak berumur **7 hingga 12 tahun**.
 
-Pada fasa permulaan (MVP), Pandai Buka memfokuskan latihan **Matematik Tahun 1 hingga Tahun 3 selaras kurikulum KSSR** yang digabungkan dengan kawalan ibu bapa serta ganjaran masa skrin pendidikan.
+Pandai Buka menggabungkan latihan pengukuhan **5 subjek teras sekolah rendah selaras kurikulum KSSR** (**Bahasa Melayu, English, Matematik, Sains dan Pendidikan Islam**) dengan kawalan ibu bapa serta ganjaran masa skrin pendidikan.
 
 > **Status Semasa:** Pandai Buka masih **dalam pembangunan aktif** dan belum dilancarkan secara komersial. Anda boleh mengikuti perkembangan rasmi di halaman [Pandai Buka](/pandai-buka).

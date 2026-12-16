@@ -12,9 +12,9 @@ const faqs: FaqItem[] = [
       'Pandai Buka ialah aplikasi Android berkonsepkan Learn-to-Earn yang sedang dibangunkan oleh LEKAT NAMA Enterprise. Ia menggabungkan kawalan ibu bapa dengan ganjaran masa skrin pendidikan untuk kanak-kanak berumur 7 hingga 12 tahun.',
   },
   {
-    question: 'Subjek apakah yang ditawarkan pada versi awal (MVP)?',
+    question: 'Subjek apakah yang ditawarkan dalam Pandai Buka?',
     answer:
-      'Versi permulaan (MVP) Pandai Buka memfokuskan subjek Matematik Tahun 1 hingga Tahun 3 yang diselaraskan dengan Kurikulum Standard Sekolah Rendah (KSSR) di Malaysia.',
+      'Pandai Buka merangkumi latihan pengukuhan bagi 5 subjek teras sekolah rendah selaras kurikulum KSSR di Malaysia, iaitu Bahasa Melayu, English, Matematik, Sains dan Pendidikan Islam.',
   },
   {
     question: 'Adakah Pandai Buka sudah boleh dimuat turun di Google Play?',
@@ -36,7 +36,7 @@ const softwareSchema: Record<string, unknown> = {
   operatingSystem: 'Android',
   inLanguage: 'ms-MY',
   description:
-    'Aplikasi Android Learn-to-Earn (dalam pembangunan) dengan kawalan ibu bapa dan ganjaran masa skrin pendidikan untuk kanak-kanak 7-12 tahun, fokus MVP Matematik Tahun 1-3 KSSR.',
+    'Aplikasi Android Learn-to-Earn (dalam pembangunan) dengan kawalan ibu bapa dan ganjaran masa skrin pendidikan merentasi 5 subjek teras KSSR (Bahasa Melayu, English, Matematik, Sains dan Pendidikan Islam) untuk kanak-kanak 7-12 tahun.',
   creator: {
     '@type': 'Organization',
     name: SITE.companyName,
@@ -60,7 +60,7 @@ const faqSchema: Record<string, unknown> = {
 
 <BaseLayout
   title="Pandai Buka — Cinta Masa . Cipta Sarjana"
-  description="Pandai Buka (dalam pembangunan) ialah aplikasi Android Learn-to-Earn dengan kawalan ibu bapa dan latihan Matematik KSSR Tahun 1–3 untuk kanak-kanak 7–12 tahun."
+  description="Pandai Buka (dalam pembangunan) ialah aplikasi Android Learn-to-Earn untuk umur 7–12 tahun merangkumi Bahasa Melayu, English, Matematik, Sains dan Pendidikan Islam."
   ogImage="/images/pb-full-logo.png"
   schemas={[softwareSchema, faqSchema]}
 >
@@ -80,7 +80,9 @@ const faqSchema: Record<string, unknown> = {
         </p>
 
         <ul class="clean-list">
-          <li><strong>MVP Awal:</strong> Matematik Tahun 1–3 selaras kurikulum <strong>KSSR</strong></li>
+          <li>
+            <strong>5 Subjek Teras KSSR:</strong> Bahasa Melayu, English, Matematik, Sains &amp; Pendidikan Islam
+          </li>
           <li><strong>Kawalan Ibu Bapa:</strong> Masa skrin hiburan diperoleh melalui usaha belajar</li>
           <li><strong>Platform Sasaran:</strong> Android (status pembangunan aktif)</li>
         </ul>

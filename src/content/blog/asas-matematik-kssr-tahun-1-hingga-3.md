@@ -11,8 +11,8 @@ faqs:
     answer: "Teras utamanya merangkumi nilai nombor, operasi asas (tambah, tolak, darab, bahagi), pecahan dan perpuluhan asas, wang, masa dan waktu, panjang, jisim, isi padu cecair serta bentuk asas."
   - question: "Berapa lama masa ulang kaji Matematik yang sesuai untuk murid Tahap 1?"
     answer: "Sesi latihan harian yang singkat sekitar 10 hingga 15 minit dengan soalan berperingkat lebih membantu membina keyakinan berbanding latihan panjang yang memenatkan."
-  - question: "Mengapa Pandai Buka memilih Matematik Tahun 1–3 sebagai fokus awal?"
-    answer: "Matematik Tahap 1 merupakan asas kepada hampir semua topik Matematik seterusnya, dan sifatnya yang berstruktur membolehkan latihan ringkas digabungkan dengan mekanisme ganjaran masa skrin pendidikan."
+  - question: "Adakah Pandai Buka hanya memfokuskan subjek Matematik sahaja?"
+    answer: "Tidak. Pandai Buka merangkumi 5 subjek teras sekolah rendah selaras kurikulum KSSR iaitu Bahasa Melayu, English, Matematik, Sains dan Pendidikan Islam."
 ---
 
 ## Matematik Tahap 1 Ibarat Tapak Sebuah Bangunan
@@ -36,8 +36,8 @@ Ibu bapa tidak perlu menjadi guru Matematik untuk menyokong anak di rumah. Cukup
 - **Pecahkan kepada latihan mikro:** 5 hingga 10 soalan ringkas sehari lebih mudah diterima kanak-kanak berumur 7 hingga 9 tahun.
 - **Jadikan rutin harian yang menyeronokkan:** Gabungkan latihan dengan sistem ganjaran yang positif dan konsisten.
 
-## Fokus Awal MVP Pandai Buka
+## Matematik Sebagai Sebahagian Daripada 5 Subjek Teras Pandai Buka
 
-Selaras dengan keperluan ibu bapa di Malaysia, **Pandai Buka** (kini sedang dibangunkan oleh LEKAT NAMA Enterprise) memilih **Matematik Tahun 1–3 selaras KSSR** sebagai fokus MVP pertamanya. Matlamatnya jelas: membantu ibu bapa menukar sebahagian masa skrin anak kepada latihan pengukuhan asas yang teratur dan mendidik.
+Selaras dengan keperluan ibu bapa di Malaysia, **Pandai Buka** (kini sedang dibangunkan oleh LEKAT NAMA Enterprise) merangkumi latihan **5 subjek teras sekolah rendah selaras KSSR** — iaitu **Bahasa Melayu, English, Matematik, Sains dan Pendidikan Islam**. Matlamatnya jelas: membantu ibu bapa menukar sebahagian masa skrin anak kepada latihan ulang kaji harian yang menyeluruh, teratur dan mendidik.
 
 Ketahui lebih lanjut mengenai visi produk di halaman [Pandai Buka](/pandai-buka).

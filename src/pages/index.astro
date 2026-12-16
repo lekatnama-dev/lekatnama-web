@@ -14,6 +14,9 @@ const formatDate = (date: Date) =>
     year: 'numeric',
   });
 
+const pandaiBukaSummary =
+  'Aplikasi Android Learn-to-Earn yang menggabungkan kawalan ibu bapa dan ganjaran masa skrin pendidikan untuk kanak-kanak berumur 7 hingga 12 tahun, merangkumi latihan pengukuhan 5 subjek teras sekolah rendah selaras kurikulum KSSR.';
+
 const websiteSchema: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -120,7 +123,7 @@ const websiteSchema: Record<string, unknown> = {
         <h2 id="ln-flagship-title">{PANDAI_BUKA.slogan}</h2>
 
         <p class="ln-flagship-lead">
-          {PANDAI_BUKA.summary}
+          {pandaiBukaSummary}
         </p>
 
         <dl class="ln-spec-ledger">
@@ -129,8 +132,8 @@ const websiteSchema: Record<string, unknown> = {
             <dd>Anak menyelesaikan latihan ringkas sebelum masa skrin hiburan dibuka secara terurus.</dd>
           </div>
           <div class="ln-spec-row">
-            <dt>Fokus MVP Awal</dt>
-            <dd>Matematik Tahun 1 hingga Tahun 3 selaras Kurikulum Standard Sekolah Rendah (KSSR).</dd>
+            <dt>5 Subjek Teras</dt>
+            <dd>Bahasa Melayu, English, Matematik, Sains dan Pendidikan Islam (selaras KSSR).</dd>
           </div>
           <div class="ln-spec-row">
             <dt>Sasaran &amp; Platform</dt>
@@ -237,7 +240,7 @@ const websiteSchema: Record<string, unknown> = {
     <div class="container">
       <div class="ln-journal-header">
         <div>
-          <h2 id="ln-journal-title">Panduan keibubapaan digital &amp; Matematik KSSR</h2>
+          <h2 id="ln-journal-title">Panduan keibubapaan digital &amp; pembelajaran KSSR</h2>
           <p>
             Rujukan praktikal untuk ibu bapa Malaysia membina tabiat belajar yang konsisten dan
             mengurus penggunaan peranti anak secara mendidik.
@@ -249,8 +252,8 @@ const websiteSchema: Record<string, unknown> = {
       {posts.length === 0 ? (
         <div class="ln-journal-empty">
           <p>
-            Artikel panduan keibubapaan digital dan Matematik KSSR sedang disunting. Sementara itu,
-            anda boleh menerokai konsep pembelajaran berganjaran di halaman{' '}
+            Artikel panduan keibubapaan digital dan pembelajaran KSSR sedang disunting. Sementara
+            itu, anda boleh menerokai konsep pembelajaran berganjaran di halaman{' '}
             <a href="/pandai-buka">Pandai Buka</a>.
           </p>
         </div>
@@ -300,7 +303,6 @@ const websiteSchema: Record<string, unknown> = {
 </BaseLayout>
 
 <style>
-  /* 1. HERO: Warm Studio Alabaster Canvas (#F6F7F2) + Interactive 3D Micro-Tilt */
   .ln-hero {
     background:
       radial-gradient(circle at 76% 46%, rgba(255, 255, 255, 0.94) 0%, rgba(246, 247, 242, 0) 56%),
@@ -459,7 +461,6 @@ const websiteSchema: Record<string, unknown> = {
     50% { transform: scaleX(0.91); opacity: 0.72; }
   }
 
-  /* 2. COMMITTED DEEP NAVY FLAGSHIP BAND */
   .ln-flagship {
     background-color: var(--navy-900);
     color: #ffffff;
@@ -595,7 +596,6 @@ const websiteSchema: Record<string, unknown> = {
     white-space: nowrap;
   }
 
-  /* 3. ASYMMETRIC EDITORIAL ROADMAP */
   .ln-roadmap {
     background-color: #fafbf8;
     padding-block: 4rem;
@@ -677,7 +677,6 @@ const websiteSchema: Record<string, unknown> = {
     max-width: 60ch;
   }
 
-  /* 4. EDITORIAL PUBLICATION INDEX */
   .ln-journal {
     background-color: var(--surface-alt);
     padding-block: 4rem 4.5rem;
