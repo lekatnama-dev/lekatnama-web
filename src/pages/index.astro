@@ -1,12 +1,18 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProductCard from '../components/ProductCard.astro';
 import { SITE, PANDAI_BUKA, FUTURE_PRODUCTS } from '../data/site';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('ms-MY', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  });
 
 const websiteSchema: Record<string, unknown> = {
   '@context': 'https://schema.org',
@@ -23,124 +29,758 @@ const websiteSchema: Record<string, unknown> = {
   description={SITE.description}
   schemas={[websiteSchema]}
 >
-  <section class="section section-navy">
-    <div class="container hero-grid">
-      <div>
-        <span class="eyebrow">{SITE.slogan}</span>
-        <h1>Membangunkan Teknologi Praktikal Untuk Keluarga &amp; Usahawan Malaysia</h1>
-        <p class="lead">
-          <strong>{SITE.companyName}</strong> memfokuskan pembangunan perisian dan automasi yang
-          jelas, beretika serta memberi nilai nyata. Fokus pembangunan aktif kami pada masa ini
-          ialah <strong>Pandai Buka</strong> — aplikasi pendidikan <em>Learn-to-Earn</em> untuk
-          keluarga Malaysia.
+  <!-- 1. ARCHITECTURAL STUDIO HERO (Light Warm Alabaster Canvas for 14.9:1 Sculpture Contrast) -->
+  <section class="ln-hero" aria-labelledby="ln-hero-title">
+    <div class="container ln-hero-layout">
+      <div class="ln-hero-copy">
+        <h1 id="ln-hero-title">
+          Perisian dan automasi praktikal untuk keluarga serta usahawan Malaysia.
+        </h1>
+
+        <p class="ln-hero-lead">
+          <strong>{SITE.companyName}</strong> membangunkan produk teknologi tempatan yang telus,
+          beretika dan berfokuskan masalah sebenar. Tumpuan kejuruteraan aktif kami kini ialah
+          <strong>Pandai Buka</strong> — aplikasi Android <em>Learn-to-Earn</em> untuk membina
+          disiplin masa skrin anak di rumah.
         </p>
-        <div class="btn-group">
-          <a class="btn btn-gold" href="/pandai-buka">Terokai Pandai Buka</a>
-          <a class="btn btn-outline-light" href="/tentang-kami">Kenali LEKAT NAMA</a>
+
+        <div class="btn-group ln-hero-actions">
+          <a class="btn btn-navy" href="/pandai-buka">
+            <span>Terokai Pandai Buka</span>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a class="btn btn-outline" href="/tentang-kami">Kenali LEKAT NAMA</a>
+        </div>
+
+        <div class="ln-hero-signature">
+          <span class="ln-sig-company">{SITE.companyName}</span>
+          <span class="ln-sig-sep" aria-hidden="true">/</span>
+          <span class="ln-sig-motto">{SITE.slogan}</span>
         </div>
       </div>
 
-      <div class="hero-visual-box">
-        <span class="badge badge-active">Produk Keutamaan Aktif &bull; Dalam Pembangunan</span>
-        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+      <div class="ln-hero-sculpture-wrap">
+        <div class="ln-sculpture-stage">
           <img
-            src="/images/pb-icon.png"
-            alt="Ikon rasmi Pandai Buka"
-            width="72"
-            height="72"
-            style="border-radius: 16px;"
+            src="/images/ln-hero-sculpture.webp"
+            alt="Arca geometri 3D Navy Blue, gelang logam Olive dan teras emas melambangkan kejuruteraan perisian serta automasi LEKAT NAMA Enterprise"
+            width="880"
+            height="880"
+            fetchpriority="high"
+            decoding="async"
+            class="ln-sculpture-img"
           />
-          <div>
-            <h2 style="font-size: 1.5rem; margin-bottom: 0.15rem;">Pandai Buka</h2>
-            <p style="margin: 0; color: #fde047; font-weight: 700; font-size: 0.95rem;">
-              Cinta Masa . Cipta Sarjana
-            </p>
+          <div class="ln-sculpture-shadow" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. COMMITTED DEEP NAVY FLAGSHIP SHOWCASE: PANDAI BUKA -->
+  <section class="ln-flagship" aria-labelledby="ln-flagship-title">
+    <div class="container ln-flagship-layout">
+      <div class="ln-flagship-copy">
+        <div class="ln-flagship-identity">
+          <img
+            src={PANDAI_BUKA.iconPath}
+            alt="Ikon rasmi Pandai Buka"
+            width="48"
+            height="48"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="ln-flagship-id-text">
+            <span class="ln-flagship-name">{PANDAI_BUKA.name}</span>
+            <span class="ln-flagship-status">{PANDAI_BUKA.status}</span>
           </div>
         </div>
-        <ul class="clean-list">
-          <li>Aplikasi Android berkonsepkan Learn-to-Earn</li>
-          <li>Kawalan ibu bapa &amp; ganjaran masa skrin pendidikan</li>
-          <li>Sasaran umur 7–12 tahun (MVP: Matematik Tahun 1–3 KSSR)</li>
-        </ul>
-        <a class="btn btn-primary" href="/pandai-buka#senarai-menunggu" style="width: 100%;">
-          Status Senarai Menunggu Ibu Bapa
+
+        <h2 id="ln-flagship-title">{PANDAI_BUKA.slogan}</h2>
+
+        <p class="ln-flagship-lead">
+          {PANDAI_BUKA.summary}
+        </p>
+
+        <dl class="ln-spec-ledger">
+          <div class="ln-spec-row">
+            <dt>Mekanisme</dt>
+            <dd>Anak menyelesaikan latihan ringkas sebelum masa skrin hiburan dibuka secara terurus.</dd>
+          </div>
+          <div class="ln-spec-row">
+            <dt>Fokus MVP Awal</dt>
+            <dd>Matematik Tahun 1 hingga Tahun 3 selaras Kurikulum Standard Sekolah Rendah (KSSR).</dd>
+          </div>
+          <div class="ln-spec-row">
+            <dt>Sasaran &amp; Platform</dt>
+            <dd>Kanak-kanak berumur 7–12 tahun pada peranti Android bersama kawalan ibu bapa.</dd>
+          </div>
+        </dl>
+
+        <div class="btn-group">
+          <a class="btn btn-gold" href="/pandai-buka">
+            <span>Lihat Cerita Interaktif Pandai Buka</span>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a class="btn btn-outline-light" href="/pandai-buka#senarai-menunggu">
+            Status Senarai Menunggu
+          </a>
+        </div>
+      </div>
+
+      <div class="ln-flagship-stage">
+        <a
+          href="/pandai-buka"
+          class="ln-flagship-frame"
+          aria-label="Terokai cerita interaktif 3 langkah Pandai Buka"
+        >
+          <img
+            src="/images/pb-motion-03.webp"
+            alt="Ilustrasi 3D kunci emas terbuka pada telefon pintar bersama topi graduasi Pandai Buka"
+            width="800"
+            height="800"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="ln-flagship-caption">
+            <span>Konsep Learn-to-Earn Keluarga Malaysia</span>
+            <span class="ln-caption-link">Terokai 3 langkah &rarr;</span>
+          </div>
         </a>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Produk &amp; Hala Tuju</span>
-        <h2>Satu Fokus Pembangunan Aktif, Visi Jangka Panjang Yang Jelas</h2>
+  <!-- 3. ASYMMETRIC EDITORIAL ROADMAP: FUTURE SME AUTOMATION -->
+  <section class="ln-roadmap" aria-labelledby="ln-roadmap-title">
+    <div class="container ln-roadmap-layout">
+      <div class="ln-roadmap-intro">
+        <h2 id="ln-roadmap-title">Hala tuju ekosistem automasi PKS Malaysia</h2>
         <p>
-          Kami mengamalkan pembangunan berdisiplin: tumpuan penuh diberikan kepada penyempurnaan
-          <strong>Pandai Buka</strong> sebelum memperkenalkan inisiatif automasi PKS pada masa hadapan.
+          Kami mengamalkan kejuruteraan berdisiplin: tumpuan penuh diberikan kepada penyempurnaan
+          <strong>Pandai Buka</strong> terlebih dahulu sebelum membangunkan rangkaian automasi
+          perniagaan kecil dan sederhana (PKS).
         </p>
-      </div>
-
-      <div class="grid-2">
-        <ProductCard product={PANDAI_BUKA} />
-
-        <div class="card">
-          <span class="badge badge-future">Perancangan Masa Hadapan</span>
-          <h3>Ekosistem Automasi PKS (Akan Datang)</h3>
-          <p>
-            Di samping fokus utama Pandai Buka, LEKAT NAMA Enterprise merancang rangkaian penyelesaian
-            automasi untuk perusahaan kecil dan sederhana Malaysia:
-          </p>
-          <ul class="clean-list">
-            {FUTURE_PRODUCTS.map((item) => (
-              <li>
-                <strong>{item.name}:</strong> {item.summary}
-              </li>
-            ))}
-          </ul>
-          <p style="font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 1rem;">
-            <em>Nota: Semua produk SME masih di peringkat perancangan dan belum tersedia secara komersial.</em>
-          </p>
-          <div style="margin-top: auto;">
-            <a class="btn btn-outline" href="/produk">Lihat Semua Produk &rarr;</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-alt">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Blog Pendidikan &amp; Keibubapaan</span>
-        <h2>Panduan Praktikal Untuk Ibu Bapa Malaysia</h2>
-        <p>
-          Artikel berasaskan rujukan sah mengenai pengurusan masa skrin, disiplin digital keluarga,
-          dan pengukuhan asas Matematik KSSR.
+        <p class="ln-roadmap-note">
+          Semua inisiatif PKS di sebelah masih berada pada peringkat perancangan konseptual dan
+          belum tersedia secara komersial.
         </p>
+        <a class="ln-inline-link" href="/produk">
+          <span>Lihat gambaran penuh semua produk</span>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
       </div>
 
-      <div class="grid-2">
-        {posts.slice(0, 2).map((post) => (
-          <article class="card">
-            <span class="badge badge-olive">{post.data.category}</span>
-            <h3>
-              <a href={`/blog/${post.id}`} style="text-decoration: none; color: var(--navy-900);">
-                {post.data.title}
-              </a>
-            </h3>
-            <p>{post.data.description}</p>
-            <div style="margin-top: auto;">
-              <a href={`/blog/${post.id}`} style="font-weight: 700;">
-                Baca artikel &rarr;
-              </a>
+      <div class="ln-roadmap-ledger">
+        {FUTURE_PRODUCTS.map((item) => (
+          <article class="ln-roadmap-row">
+            <div class="ln-roadmap-row-head">
+              <h3>{item.name}</h3>
+              <span class="ln-roadmap-tag">{item.status}</span>
             </div>
+            <p>{item.summary}</p>
           </article>
         ))}
       </div>
+    </div>
+  </section>
 
-      <div class="btn-group">
-        <a class="btn btn-outline" href="/blog">Lihat Semua Artikel Blog</a>
+  <!-- 4. EDITORIAL PUBLICATION INDEX: PARENTING & KSSR GUIDES -->
+  <section class="ln-journal" aria-labelledby="ln-journal-title">
+    <div class="container">
+      <div class="ln-journal-header">
+        <div>
+          <h2 id="ln-journal-title">Panduan keibubapaan digital &amp; Matematik KSSR</h2>
+          <p>
+            Rujukan praktikal untuk ibu bapa Malaysia membina tabiat belajar yang konsisten dan
+            mengurus penggunaan peranti anak secara mendidik.
+          </p>
+        </div>
+        <a class="btn btn-outline" href="/blog">Semua Artikel Blog</a>
       </div>
+
+      {posts.length === 0 ? (
+        <div class="ln-journal-empty">
+          <p>Artikel panduan baharu sedang disunting. Kembali semula tidak lama lagi.</p>
+        </div>
+      ) : (
+        <div class="ln-journal-list">
+          {posts.slice(0, 3).map((post) => (
+            <article class="ln-journal-row">
+              <div class="ln-journal-meta">
+                <time datetime={post.data.pubDate.toISOString()}>
+                  {formatDate(post.data.pubDate)}
+                </time>
+                <span class="ln-journal-cat">{post.data.category}</span>
+              </div>
+
+              <div class="ln-journal-main">
+                <h3>
+                  <a href={`/blog/${post.id}`}>{post.data.title}</a>
+                </h3>
+                <p>{post.data.description}</p>
+              </div>
+
+              <div class="ln-journal-cta">
+                <a href={`/blog/${post.id}`} aria-label={`Baca artikel: ${post.data.title}`}>
+                  <span>Baca</span>
+                  <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  /* 1. HERO: Warm Studio Alabaster Canvas (#F6F7F2) */
+  .ln-hero {
+    background:
+      radial-gradient(circle at 76% 46%, rgba(255, 255, 255, 0.92) 0%, rgba(246, 247, 242, 0) 54%),
+      #f6f7f2;
+    padding-block: 2.75rem 3.75rem;
+    border-bottom: 1px solid var(--border);
+    overflow-x: clip;
+  }
+
+  .ln-hero-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    align-items: center;
+  }
+
+  .ln-hero-copy h1 {
+    font-size: clamp(2.05rem, 4.5vw, 3.35rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: var(--navy-900);
+    margin-bottom: 1.15rem;
+    max-width: 18ch;
+  }
+
+  .ln-hero-lead {
+    font-size: clamp(1.03rem, 1.9vw, 1.16rem);
+    line-height: 1.68;
+    color: var(--ink-secondary);
+    max-width: 54ch;
+    margin-bottom: 0.25rem;
+  }
+
+  .ln-hero-actions {
+    margin-top: 1.65rem;
+  }
+
+  .ln-hero-signature {
+    margin-top: 2.15rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.9rem;
+    max-width: 46ch;
+  }
+
+  .ln-sig-company {
+    font-weight: 700;
+    color: var(--navy-900);
+  }
+
+  .ln-sig-sep {
+    color: var(--ink-muted);
+  }
+
+  .ln-sig-motto {
+    font-weight: 700;
+    color: var(--olive-700);
+  }
+
+  .ln-hero-sculpture-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .ln-sculpture-stage {
+    position: relative;
+    width: min(100%, 420px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ln-sculpture-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    position: relative;
+    z-index: 2;
+    animation: lnSculpturePoise 7s ease-in-out infinite;
+  }
+
+  .ln-sculpture-shadow {
+    width: 62%;
+    height: 22px;
+    margin-top: -12px;
+    border-radius: 50%;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(11, 31, 58, 0.18) 0%,
+      rgba(11, 31, 58, 0.05) 55%,
+      rgba(11, 31, 58, 0) 78%
+    );
+    z-index: 1;
+    animation: lnShadowPoise 7s ease-in-out infinite;
+  }
+
+  @keyframes lnSculpturePoise {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes lnShadowPoise {
+    0%, 100% { transform: scaleX(1); opacity: 0.95; }
+    50% { transform: scaleX(0.91); opacity: 0.72; }
+  }
+
+  /* 2. COMMITTED DEEP NAVY FLAGSHIP BAND */
+  .ln-flagship {
+    background-color: var(--navy-900);
+    color: #ffffff;
+    padding-block: 4rem;
+  }
+
+  .ln-flagship-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .ln-flagship-identity {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .ln-flagship-identity img {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    flex-shrink: 0;
+  }
+
+  .ln-flagship-id-text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .ln-flagship-name {
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: #ffffff;
+  }
+
+  .ln-flagship-status {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(234, 179, 8, 0.16);
+    border: 1px solid rgba(234, 179, 8, 0.48);
+    color: #fde047;
+  }
+
+  .ln-flagship-copy h2 {
+    color: #ffffff;
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    letter-spacing: -0.025em;
+    margin-bottom: 0.9rem;
+  }
+
+  .ln-flagship-lead {
+    color: #d0dceb;
+    font-size: 1.05rem;
+    max-width: 56ch;
+    margin-bottom: 1.5rem;
+  }
+
+  .ln-spec-ledger {
+    margin: 0 0 1.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .ln-spec-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .ln-spec-row dt {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #fde047;
+  }
+
+  .ln-spec-row dd {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #e2eaf4;
+    max-width: 54ch;
+  }
+
+  .ln-flagship-frame {
+    display: block;
+    background-color: #f7f8f3;
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.25rem 1rem;
+    text-decoration: none;
+    box-shadow: 0 18px 42px rgba(4, 12, 24, 0.36);
+    transition: transform 220ms var(--ease-out-expo);
+    max-width: 460px;
+    margin-inline: auto;
+  }
+
+  @media (hover: hover) {
+    .ln-flagship-frame:hover {
+      transform: translateY(-3px);
+    }
+  }
+
+  .ln-flagship-frame img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    border-radius: var(--radius-md);
+  }
+
+  .ln-flagship-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 0.85rem;
+    margin-top: 0.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--navy-900);
+  }
+
+  .ln-caption-link {
+    color: var(--olive-700);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* 3. ASYMMETRIC EDITORIAL ROADMAP */
+  .ln-roadmap {
+    background-color: #fafbf8;
+    padding-block: 4rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ln-roadmap-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .ln-roadmap-intro h2 {
+    margin-bottom: 0.85rem;
+  }
+
+  .ln-roadmap-intro p {
+    max-width: 48ch;
+  }
+
+  .ln-roadmap-note {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+  }
+
+  .ln-inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--navy-900);
+    text-decoration: none;
+    margin-top: 0.5rem;
+    padding-block: 0.35rem;
+  }
+  .ln-inline-link:hover {
+    color: var(--olive-700);
+    text-decoration: underline;
+  }
+
+  .ln-roadmap-ledger {
+    border-top: 1px solid var(--border);
+  }
+
+  .ln-roadmap-row {
+    padding-block: 1.45rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ln-roadmap-row-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.65rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .ln-roadmap-row h3 {
+    margin-bottom: 0;
+    font-size: 1.18rem;
+    color: var(--navy-900);
+  }
+
+  .ln-roadmap-tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--navy-800);
+    background: #eaeff7;
+    border: 1px solid #cbd6e6;
+    padding: 0.2rem 0.62rem;
+    border-radius: 999px;
+  }
+
+  .ln-roadmap-row p {
+    margin-bottom: 0;
+    max-width: 60ch;
+  }
+
+  /* 4. EDITORIAL PUBLICATION INDEX */
+  .ln-journal {
+    background-color: var(--surface-alt);
+    padding-block: 4rem 4.5rem;
+  }
+
+  .ln-journal-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .ln-journal-header h2 {
+    margin-bottom: 0.55rem;
+  }
+
+  .ln-journal-header p {
+    margin-bottom: 0;
+    max-width: 58ch;
+  }
+
+  .ln-journal-list {
+    border-top: 1px solid var(--border);
+  }
+
+  .ln-journal-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    padding-block: 1.65rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ln-journal-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ln-journal-cat {
+    font-weight: 700;
+    color: var(--olive-700);
+  }
+
+  .ln-journal-main h3 {
+    font-size: clamp(1.18rem, 2.2vw, 1.38rem);
+    margin-bottom: 0.45rem;
+  }
+
+  .ln-journal-main h3 a {
+    color: var(--navy-900);
+    text-decoration: none;
+  }
+  .ln-journal-main h3 a:hover {
+    color: var(--olive-700);
+    text-decoration: underline;
+  }
+
+  .ln-journal-main p {
+    margin-bottom: 0;
+    max-width: 64ch;
+  }
+
+  .ln-journal-cta a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 700;
+    font-size: 0.94rem;
+    color: var(--navy-900);
+    text-decoration: none;
+    min-height: 44px;
+  }
+  .ln-journal-cta a:hover {
+    color: var(--olive-700);
+  }
+
+  .ln-journal-empty {
+    padding: 2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+  .ln-journal-empty p { margin-bottom: 0; }
+
+  @media (min-width: 640px) {
+    .ln-spec-row {
+      grid-template-columns: 155px 1fr;
+      gap: 1rem;
+      align-items: baseline;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .ln-hero {
+      padding-block: 4.25rem 5rem;
+    }
+
+    .ln-hero-layout {
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 3.5rem;
+    }
+
+    .ln-sculpture-stage {
+      width: min(100%, 470px);
+    }
+
+    .ln-flagship {
+      padding-block: 5.25rem;
+    }
+
+    .ln-flagship-layout {
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 4rem;
+    }
+
+    .ln-roadmap {
+      padding-block: 5rem;
+    }
+
+    .ln-roadmap-layout {
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 4rem;
+    }
+
+    .ln-roadmap-intro {
+      position: sticky;
+      top: 104px;
+    }
+
+    .ln-journal {
+      padding-block: 5rem 5.5rem;
+    }
+
+    .ln-journal-header {
+      flex-direction: row;
+      align-items: flex-end;
+    }
+
+    .ln-journal-row {
+      grid-template-columns: 190px 1fr auto;
+      gap: 2rem;
+      align-items: baseline;
+    }
+
+    .ln-journal-meta {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ln-sculpture-img,
+    .ln-sculpture-shadow {
+      animation: none !important;
+    }
+  }
+</style>
