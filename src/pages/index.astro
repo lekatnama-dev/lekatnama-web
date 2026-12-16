@@ -29,8 +29,8 @@ const websiteSchema: Record<string, unknown> = {
   description={SITE.description}
   schemas={[websiteSchema]}
 >
-  <!-- 1. ARCHITECTURAL STUDIO HERO (Light Warm Alabaster Canvas for 14.9:1 Sculpture Contrast) -->
-  <section class="ln-hero" aria-labelledby="ln-hero-title">
+  <!-- 1. ARCHITECTURAL STUDIO HERO WITH INTERACTIVE 3D MICRO-TILT -->
+  <section class="ln-hero" aria-labelledby="ln-hero-title" data-ln-hero>
     <div class="container ln-hero-layout">
       <div class="ln-hero-copy">
         <h1 id="ln-hero-title">
@@ -73,17 +73,26 @@ const websiteSchema: Record<string, unknown> = {
       </div>
 
       <div class="ln-hero-sculpture-wrap">
-        <div class="ln-sculpture-stage">
-          <img
-            src="/images/ln-hero-sculpture.webp"
-            alt="Arca geometri 3D Navy Blue, gelang logam Olive dan teras emas melambangkan kejuruteraan perisian serta automasi LEKAT NAMA Enterprise"
-            width="880"
-            height="880"
-            fetchpriority="high"
-            decoding="async"
-            class="ln-sculpture-img"
-          />
-          <div class="ln-sculpture-shadow" aria-hidden="true"></div>
+        <div class="ln-sculpture-stage" data-tilt-stage>
+          <div class="ln-sculpture-aura" aria-hidden="true"></div>
+
+          <div class="ln-sculpture-float">
+            <div class="ln-sculpture-tilt" data-tilt-card>
+              <img
+                src="/images/ln-hero-sculpture.webp"
+                alt="Arca geometri 3D Navy Blue, gelang logam Olive dan teras emas melambangkan kejuruteraan perisian serta automasi LEKAT NAMA Enterprise"
+                width="880"
+                height="880"
+                fetchpriority="high"
+                decoding="async"
+                class="ln-sculpture-img"
+              />
+            </div>
+          </div>
+
+          <div class="ln-sculpture-shadow-track" aria-hidden="true">
+            <div class="ln-sculpture-shadow"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -239,7 +248,11 @@ const websiteSchema: Record<string, unknown> = {
 
       {posts.length === 0 ? (
         <div class="ln-journal-empty">
-          <p>Artikel panduan baharu sedang disunting. Kembali semula tidak lama lagi.</p>
+          <p>
+            Artikel panduan keibubapaan digital dan Matematik KSSR sedang disunting. Sementara itu,
+            anda boleh menerokai konsep pembelajaran berganjaran di halaman{' '}
+            <a href="/pandai-buka">Pandai Buka</a>.
+          </p>
         </div>
       ) : (
         <div class="ln-journal-list">
@@ -287,10 +300,10 @@ const websiteSchema: Record<string, unknown> = {
 </BaseLayout>
 
 <style>
-  /* 1. HERO: Warm Studio Alabaster Canvas (#F6F7F2) */
+  /* 1. HERO: Warm Studio Alabaster Canvas (#F6F7F2) + Interactive 3D Micro-Tilt */
   .ln-hero {
     background:
-      radial-gradient(circle at 76% 46%, rgba(255, 255, 255, 0.92) 0%, rgba(246, 247, 242, 0) 54%),
+      radial-gradient(circle at 76% 46%, rgba(255, 255, 255, 0.94) 0%, rgba(246, 247, 242, 0) 56%),
       #f6f7f2;
     padding-block: 2.75rem 3.75rem;
     border-bottom: 1px solid var(--border);
@@ -358,11 +371,51 @@ const websiteSchema: Record<string, unknown> = {
   }
 
   .ln-sculpture-stage {
+    --tilt-rx: 0deg;
+    --tilt-ry: 0deg;
+    --tilt-scale: 1;
+    --aura-x: 0px;
+    --aura-y: 0px;
+    --shadow-x: 0px;
+    --shadow-y: 0px;
     position: relative;
     width: min(100%, 420px);
     display: flex;
     flex-direction: column;
     align-items: center;
+    perspective: 1100px;
+  }
+
+  .ln-sculpture-aura {
+    position: absolute;
+    inset: 10%;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(234, 179, 8, 0.09) 38%,
+      rgba(246, 247, 242, 0) 72%
+    );
+    transform: translate3d(var(--aura-x), var(--aura-y), 0);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .ln-sculpture-float {
+    width: 100%;
+    position: relative;
+    z-index: 2;
+    animation: lnSculpturePoise 7s ease-in-out infinite;
+  }
+
+  .ln-sculpture-tilt {
+    width: 100%;
+    transform-style: preserve-3d;
+    transform:
+      rotateX(var(--tilt-rx))
+      rotateY(var(--tilt-ry))
+      scale3d(var(--tilt-scale), var(--tilt-scale), 1);
+    will-change: transform;
   }
 
   .ln-sculpture-img {
@@ -370,29 +423,35 @@ const websiteSchema: Record<string, unknown> = {
     height: auto;
     aspect-ratio: 1 / 1;
     object-fit: contain;
-    position: relative;
-    z-index: 2;
-    animation: lnSculpturePoise 7s ease-in-out infinite;
+    user-select: none;
+    -webkit-user-drag: none;
+    filter: drop-shadow(0 14px 24px rgba(11, 31, 58, 0.09));
+  }
+
+  .ln-sculpture-shadow-track {
+    width: 62%;
+    margin-top: -10px;
+    z-index: 1;
+    pointer-events: none;
+    transform: translate3d(var(--shadow-x), var(--shadow-y), 0);
   }
 
   .ln-sculpture-shadow {
-    width: 62%;
+    width: 100%;
     height: 22px;
-    margin-top: -12px;
     border-radius: 50%;
     background: radial-gradient(
       ellipse at center,
-      rgba(11, 31, 58, 0.18) 0%,
-      rgba(11, 31, 58, 0.05) 55%,
+      rgba(11, 31, 58, 0.19) 0%,
+      rgba(11, 31, 58, 0.06) 55%,
       rgba(11, 31, 58, 0) 78%
     );
-    z-index: 1;
     animation: lnShadowPoise 7s ease-in-out infinite;
   }
 
   @keyframes lnSculpturePoise {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -8px, 0); }
   }
 
   @keyframes lnShadowPoise {
@@ -778,9 +837,99 @@ const websiteSchema: Record<string, unknown> = {
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ln-sculpture-img,
+    .ln-sculpture-float,
     .ln-sculpture-shadow {
       animation: none !important;
     }
+    .ln-sculpture-tilt {
+      transform: none !important;
+      will-change: auto;
+    }
   }
 </style>
+
+<script is:inline>
+  (() => {
+    const hero = document.querySelector('[data-ln-hero]');
+    const stage = document.querySelector('[data-tilt-stage]');
+    if (!hero || !stage) return;
+
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!canHover.matches || reduceMotion.matches) return;
+
+    const MAX_DEG = 11;
+    const LERP = 0.11;
+
+    let targetRx = 0;
+    let targetRy = 0;
+    let targetScale = 1;
+    let curRx = 0;
+    let curRy = 0;
+    let curScale = 1;
+    let rafId = null;
+
+    const tick = () => {
+      curRx += (targetRx - curRx) * LERP;
+      curRy += (targetRy - curRy) * LERP;
+      curScale += (targetScale - curScale) * LERP;
+
+      stage.style.setProperty('--tilt-rx', `${curRx.toFixed(2)}deg`);
+      stage.style.setProperty('--tilt-ry', `${curRy.toFixed(2)}deg`);
+      stage.style.setProperty('--tilt-scale', curScale.toFixed(4));
+      stage.style.setProperty('--aura-x', `${(curRy * 1.4).toFixed(1)}px`);
+      stage.style.setProperty('--aura-y', `${(-curRx * 1.4).toFixed(1)}px`);
+      stage.style.setProperty('--shadow-x', `${(-curRy * 1.05).toFixed(1)}px`);
+      stage.style.setProperty('--shadow-y', `${(curRx * 0.45).toFixed(1)}px`);
+
+      const settled =
+        Math.abs(targetRx - curRx) < 0.02 &&
+        Math.abs(targetRy - curRy) < 0.02 &&
+        Math.abs(targetScale - curScale) < 0.0005;
+
+      if (settled) {
+        rafId = null;
+      } else {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const schedule = () => {
+      if (rafId === null && !reduceMotion.matches) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    hero.addEventListener(
+      'pointermove',
+      (e) => {
+        if (reduceMotion.matches) return;
+        const rect = stage.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const radiusX = Math.max(rect.width * 0.9, 240);
+        const radiusY = Math.max(rect.height * 0.9, 240);
+
+        const nx = Math.max(-1, Math.min(1, (e.clientX - cx) / radiusX));
+        const ny = Math.max(-1, Math.min(1, (e.clientY - cy) / radiusY));
+
+        targetRy = nx * MAX_DEG;
+        targetRx = -ny * MAX_DEG;
+        targetScale = 1.018;
+        schedule();
+      },
+      { passive: true }
+    );
+
+    hero.addEventListener(
+      'pointerleave',
+      () => {
+        targetRx = 0;
+        targetRy = 0;
+        targetScale = 1;
+        schedule();
+      },
+      { passive: true }
+    );
+  })();
+</script>

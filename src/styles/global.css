@@ -46,6 +46,7 @@ html {
   -webkit-text-size-adjust: 100%;
   accent-color: var(--olive-600);
   caret-color: var(--navy-900);
+  scrollbar-color: var(--olive-600) var(--surface-alt);
 }
 
 body {
@@ -74,7 +75,7 @@ summary:focus-visible {
 
 .skip-link {
   position: absolute;
-  left: -9999px;
+  inset-inline-start: -9999px;
   top: 0;
   background: var(--navy-900);
   color: #ffffff;
@@ -82,10 +83,10 @@ summary:focus-visible {
   font-weight: 700;
   z-index: 1000;
 }
-.skip-link:focus { left: 1rem; top: 1rem; }
+.skip-link:focus { inset-inline-start: 1rem; top: 1rem; }
 
-.container { width: 100%; max-width: var(--max-width); margin: 0 auto; padding-inline: 1.25rem; }
-.container-narrow { width: 100%; max-width: 780px; margin: 0 auto; padding-inline: 1.25rem; }
+.container { width: 100%; max-width: var(--max-width); margin-inline: auto; padding-inline: 1.25rem; }
+.container-narrow { width: 100%; max-width: 780px; margin-inline: auto; padding-inline: 1.25rem; }
 main { flex: 1; }
 
 .section { padding-block: 3.5rem; }
@@ -172,8 +173,8 @@ p {
 .brand-wordmark {
   display: inline-flex;
   align-items: center;
-  padding-left: 0.65rem;
-  border-left: 1px solid var(--border);
+  padding-inline-start: 0.65rem;
+  border-inline-start: 1px solid var(--border);
 }
 
 .brand-name {
@@ -208,7 +209,7 @@ p {
 .desktop-nav a.nav-highlight {
   background-color: var(--navy-900);
   color: #ffffff;
-  margin-left: 0.4rem;
+  margin-inline-start: 0.4rem;
 }
 .desktop-nav a.nav-highlight:hover {
   background-color: var(--olive-600);
@@ -248,7 +249,7 @@ p {
 
 .mobile-nav-panel {
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   top: calc(100% + 0.5rem);
   width: min(88vw, 300px);
   background: var(--surface);
@@ -318,6 +319,12 @@ p {
   .btn:hover { transform: translateY(-1px); }
 }
 .btn:active { transform: translateY(1px); }
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
 .btn-primary { background-color: var(--olive-600); color: #ffffff; }
 .btn-primary:hover { background-color: var(--olive-700); color: #ffffff; }
 .btn-navy { background-color: var(--navy-900); color: #ffffff; }
@@ -346,8 +353,8 @@ p {
 .pb-identity-row img { width: 40px; height: 40px; border-radius: 10px; }
 .pb-identity-row span { font-weight: 800; color: var(--navy-900); font-size: 0.95rem; }
 .clean-list { list-style: none; padding: 0; margin: 0 0 1.25rem; display: flex; flex-direction: column; gap: 0.65rem; }
-.clean-list li { position: relative; padding-left: 1.55rem; color: var(--ink-secondary); }
-.clean-list li::before { content: '✓'; position: absolute; left: 0; top: 0; color: var(--olive-600); font-weight: 800; }
+.clean-list li { position: relative; padding-inline-start: 1.55rem; color: var(--ink-secondary); }
+.clean-list li::before { content: '✓'; position: absolute; inset-inline-start: 0; top: 0; color: var(--olive-600); font-weight: 800; }
 .section-navy .clean-list li { color: #d0dceb; }
 .section-navy .clean-list li::before { color: var(--pb-gold); }
 .waitlist-box { background: var(--navy-900); color: #ffffff; border-radius: var(--radius-lg); padding: 2rem 1.5rem; border: 2px solid var(--olive-500); box-shadow: var(--shadow-md); }
@@ -371,7 +378,7 @@ p {
 .prose { max-width: 68ch; }
 .prose h2 { margin-top: 2.25rem; margin-bottom: 0.75rem; }
 .prose h3 { margin-top: 1.65rem; margin-bottom: 0.55rem; }
-.prose ul, .prose ol { padding-left: 1.35rem; margin-bottom: 1.25rem; color: var(--ink-secondary); }
+.prose ul, .prose ol { padding-inline-start: 1.35rem; margin-bottom: 1.25rem; color: var(--ink-secondary); }
 .prose li { margin-bottom: 0.45rem; }
 .prose blockquote { margin: 1.5rem 0; padding: 1rem 1.25rem; background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); }
 .prose blockquote p { margin-bottom: 0; }
