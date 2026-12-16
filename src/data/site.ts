@@ -21,7 +21,7 @@ export const SITE = {
   market: 'Malaysia',
   locale: 'ms_MY',
   language: 'ms-MY',
-  logoPath: '/images/lekatnama-logo.svg',
+  logoPath: '/images/lekatnama-logo.png',
   description:
     'LEKAT NAMA Enterprise ialah syarikat pembangunan teknologi, perisian dan automasi Malaysia. Pencipta Pandai Buka — aplikasi Android Learn-to-Earn untuk keluarga Malaysia.',
 } as const;
