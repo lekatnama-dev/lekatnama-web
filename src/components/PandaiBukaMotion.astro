@@ -1,0 +1,390 @@
+---
+interface StepItem {
+  num: string;
+  title: string;
+  body: string;
+  detail: string;
+  image: string;
+  alt: string;
+}
+
+const steps: StepItem[] = [
+  {
+    num: '01',
+    title: 'Kunci masa skrin secara tenang, tanpa drama.',
+    body: 'Sebelum telefon diserahkan, sempadan sudah jelas. Skrin hiburan dikunci secara teratur supaya anak tahu peraturan sejak awal — bukan dirampas mengejut ketika sedang leka.',
+    detail: 'Kawalan ibu bapa yang konsisten untuk rutin harian di rumah.',
+    image: '/images/pb-motion-01.webp',
+    alt: 'Ilustrasi 3D telefon pintar berkunci emas dengan jam pasir melambangkan kawalan masa skrin yang tenang',
+  },
+  {
+    num: '02',
+    title: 'Latihan mikro 10 minit Matematik KSSR.',
+    body: 'Untuk membuka masa skrin, anak melengkapkan sesi latihan ringkas yang menyeronokkan. Fokus MVP awal kami: pengukuhan asas Matematik Tahun 1 hingga Tahun 3 selaras kurikulum KSSR.',
+    detail: 'Operasi asas nombor, tambah, tolak, darab dan bahagi berperingkat.',
+    image: '/images/pb-motion-02.webp',
+    alt: 'Ilustrasi 3D simbol matematik tambah, tolak, darab, bahagi dan blok kayu keluar dari skrin telefon',
+  },
+  {
+    num: '03',
+    title: 'Usaha belajar membuka ganjaran masa skrin.',
+    body: 'Sebaik latihan selesai, kunci terbuka secara automatik. Anak belajar menghargai masa kerana setiap minit hiburan diperoleh hasil usaha sendiri — membina disiplin digital jangka panjang.',
+    detail: 'Konsep Learn-to-Earn: Cinta Masa . Cipta Sarjana.',
+    image: '/images/pb-motion-03.webp',
+    alt: 'Ilustrasi 3D kunci emas terbuka dengan tanda semak dan topi graduasi melambangkan ganjaran pembelajaran',
+  },
+];
+---
+
+<section class="pb-story-section" aria-labelledby="pb-story-heading">
+  <div class="container">
+    <header class="pb-story-intro">
+      <h2 id="pb-story-heading">Bagaimana Pandai Buka mengubah rutin skrin di rumah</h2>
+      <p class="pb-story-lead">
+        Tiga langkah kronologi yang menukar konflik peranti harian kepada tabiat ulang kaji yang
+        positif untuk anak berumur 7 hingga 12 tahun.
+      </p>
+    </header>
+
+    <div class="pb-story-grid" data-pb-story>
+      <!-- Desktop Sticky Visual Stage -->
+      <div class="pb-stage-column" aria-hidden="true">
+        <div class="pb-stage-frame">
+          <div class="pb-stage-progress" role="tablist" aria-label="Langkah cerita Pandai Buka">
+            {steps.map((step, idx) => (
+              <button
+                type="button"
+                class={`pb-progress-dot ${idx === 0 ? 'is-active' : ''}`}
+                data-step-trigger={idx}
+                aria-label={`Lihat langkah ${step.num}`}
+              >
+                <span class="pb-tabular">{step.num}</span>
+              </button>
+            ))}
+          </div>
+
+          <div class="pb-stage-canvas">
+            {steps.map((step, idx) => (
+              <img
+                src={step.image}
+                alt=""
+                width="800"
+                height="800"
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+                class={`pb-stage-img ${idx === 0 ? 'is-active' : ''}`}
+                data-stage-img={idx}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Narrative Steps Column (Scrolls on Desktop, Stacked Editorial Story on Mobile) -->
+      <ol class="pb-steps-list">
+        {steps.map((step, idx) => (
+          <li
+            class={`pb-step-item ${idx === 0 ? 'is-active' : ''}`}
+            data-step-panel={idx}
+          >
+            <div class="pb-mobile-visual">
+              <img
+                src={step.image}
+                alt={step.alt}
+                width="800"
+                height="800"
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            </div>
+
+            <div class="pb-step-copy">
+              <span class="pb-step-num pb-tabular">Langkah {step.num} / 03</span>
+              <h3>{step.title}</h3>
+              <p class="pb-step-body">{step.body}</p>
+              <p class="pb-step-detail">{step.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pb-story-section {
+    background-color: #f7f8f3;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding-block: 4rem 4.5rem;
+  }
+
+  .pb-story-intro {
+    max-width: 62ch;
+    margin-bottom: 2.75rem;
+  }
+
+  .pb-story-intro h2 {
+    text-wrap: balance;
+    font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+    letter-spacing: -0.025em;
+    margin-bottom: 0.75rem;
+  }
+
+  .pb-story-lead {
+    text-wrap: pretty;
+    font-size: 1.06rem;
+    color: var(--ink-secondary);
+    margin-bottom: 0;
+  }
+
+  .pb-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pb-story-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  /* Hidden on mobile; mobile uses inline editorial visuals per step */
+  .pb-stage-column {
+    display: none;
+  }
+
+  .pb-steps-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .pb-step-item {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(11, 31, 58, 0.08);
+  }
+
+  .pb-step-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .pb-mobile-visual {
+    background-color: #f7f8f3;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    max-width: 380px;
+    margin-inline: auto;
+  }
+
+  .pb-mobile-visual img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+  }
+
+  .pb-step-num {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--olive-700);
+    margin-bottom: 0.45rem;
+  }
+
+  .pb-step-copy h3 {
+    text-wrap: balance;
+    font-size: clamp(1.3rem, 2.6vw, 1.65rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.65rem;
+    color: var(--navy-900);
+  }
+
+  .pb-step-body {
+    text-wrap: pretty;
+    max-width: 56ch;
+    color: var(--ink-secondary);
+    margin-bottom: 0.65rem;
+  }
+
+  .pb-step-detail {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--navy-800);
+    margin-bottom: 0;
+  }
+
+  /* Desktop Scrollytelling Layout */
+  @media (min-width: 900px) {
+    .pb-story-section {
+      padding-block: 5.5rem;
+    }
+
+    .pb-story-grid {
+      grid-template-columns: 1fr 1.05fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .pb-stage-column {
+      display: block;
+      position: sticky;
+      top: 108px;
+    }
+
+    .pb-stage-frame {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .pb-stage-progress {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .pb-progress-dot {
+      appearance: none;
+      border: 1px solid rgba(11, 31, 58, 0.16);
+      background: #ffffff;
+      color: var(--ink-muted);
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition:
+        background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+        color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .pb-progress-dot:hover {
+      border-color: var(--navy-900);
+      color: var(--navy-900);
+    }
+
+    .pb-progress-dot.is-active {
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      color: #ffffff;
+      transform: scale(1.06);
+    }
+
+    .pb-stage-canvas {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background-color: #f7f8f3;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .pb-stage-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0;
+      transform: translateY(10px) scale(0.975);
+      transition:
+        opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .pb-stage-img.is-active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .pb-mobile-visual {
+      display: none;
+    }
+
+    .pb-steps-list {
+      gap: 0;
+    }
+
+    .pb-step-item {
+      min-height: 54vh;
+      justify-content: center;
+      padding-block: 2rem;
+      border-bottom: 1px solid rgba(11, 31, 58, 0.08);
+      opacity: 0.42;
+      transition: opacity 320ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .pb-step-item.is-active {
+      opacity: 1;
+    }
+  }
+
+  /* Accessibility: Respect Reduce Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .pb-stage-img,
+    .pb-progress-dot,
+    .pb-step-item {
+      transition: none !important;
+      transform: none !important;
+    }
+
+    .pb-step-item {
+      opacity: 1;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-pb-story]');
+    if (!root) return;
+
+    const panels = Array.from(root.querySelectorAll('[data-step-panel]'));
+    const imgs = Array.from(root.querySelectorAll('[data-stage-img]'));
+    const triggers = Array.from(root.querySelectorAll('[data-step-trigger]'));
+
+    const activate = (index) => {
+      panels.forEach((el, i) => el.classList.toggle('is-active', i === index));
+      imgs.forEach((el, i) => el.classList.toggle('is-active', i === index));
+      triggers.forEach((el, i) => {
+        el.classList.toggle('is-active', i === index);
+        el.setAttribute('aria-selected', i === index ? 'true' : 'false');
+      });
+    };
+
+    triggers.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        activate(idx);
+        panels[idx]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const idx = Number(entry.target.getAttribute('data-step-panel'));
+              if (!Number.isNaN(idx)) activate(idx);
+            }
+          });
+        },
+        { rootMargin: '-38% 0px -38% 0px', threshold: 0.1 }
+      );
+      panels.forEach((panel) => observer.observe(panel));
+    }
+  })();
+</script>
