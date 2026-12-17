@@ -1,0 +1,445 @@
+---
+interface Props {
+  videoSrc?: string;
+  posterSrc?: string;
+  aspect?: '9:16' | '16:9';
+  title?: string;
+  caption?: string;
+  captionsVttSrc?: string;
+  autoplayMuted?: boolean;
+}
+
+const {
+  videoSrc = '/videos/lekatnama-showcase.mp4',
+  posterSrc = '/images/hero-showcase-poster.webp',
+  aspect = '9:16',
+  title = 'Video penerangan produk LEKAT NAMA Enterprise: Pandai Buka dan hala tuju ekosistem PKS',
+  caption = 'Pandai Buka (Dalam Pembangunan) · Ekosistem PKS: SEMESTA, SEMEGAH & SEMEJA (Perancangan Masa Hadapan)',
+  captionsVttSrc,
+  autoplayMuted = false,
+} = Astro.props;
+
+const isPortrait = aspect === '9:16';
+const intrinsicWidth = isPortrait ? 720 : 1280;
+const intrinsicHeight = isPortrait ? 1280 : 720;
+---
+
+<figure
+  class:list={['ln-video-showcase', isPortrait ? 'is-portrait' : 'is-landscape']}
+  data-ln-video-root
+  data-autoplay-muted={autoplayMuted ? 'true' : 'false'}
+>
+  <div class="ln-video-bezel">
+    <div class="ln-video-viewport" data-state="idle">
+      <video
+        class="ln-video-el"
+        src={videoSrc}
+        poster={posterSrc}
+        width={intrinsicWidth}
+        height={intrinsicHeight}
+        preload={autoplayMuted ? 'metadata' : 'none'}
+        playsinline
+        muted={autoplayMuted}
+        loop={autoplayMuted}
+        aria-label={title}
+        data-ln-video
+      >
+        {captionsVttSrc && (
+          <track
+            kind="captions"
+            src={captionsVttSrc}
+            srclang="ms"
+            label="Bahasa Melayu"
+            default
+          />
+        )}
+        Pelayar anda tidak menyokong main balik video HTML5.
+      </video>
+
+      <button
+        type="button"
+        class="ln-video-trigger"
+        data-ln-play-btn
+        aria-label={autoplayMuted ? 'Main semula dari awal dengan suara Bahasa Melayu' : 'Mainkan video penerangan dengan suara Bahasa Melayu'}
+      >
+        <span class="ln-trigger-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+            <path
+              d="M8.5 6.8v10.4a.9.9 0 0 0 1.38.76l8.2-5.2a.9.9 0 0 0 0-1.52l-8.2-5.2a.9.9 0 0 0-1.38.76Z"
+              fill="currentColor"
+            />
+          </svg>
+        </span>
+        <span class="ln-trigger-text">
+          <span class="ln-trigger-label">
+            {autoplayMuted ? 'Dengar Dengan Suara' : 'Mainkan Video Penerangan'}
+          </span>
+          <span class="ln-trigger-meta">Suara Bahasa Melayu · 4 Produk</span>
+        </span>
+      </button>
+
+      <div class="ln-video-loading" data-ln-loading role="status" aria-live="polite" hidden>
+        <span class="ln-loading-dot" aria-hidden="true"></span>
+        <span>Memuatkan video...</span>
+      </div>
+
+      <div class="ln-video-error" data-ln-error role="alert" hidden>
+        <p class="ln-error-msg">
+          Video tidak dapat dimuatkan pada sambungan ini.
+        </p>
+        <button type="button" class="ln-retry-btn" data-ln-retry-btn>
+          Cuba Muat Semula Video
+        </button>
+      </div>
+    </div>
+  </div>
+
+  {caption && (
+    <figcaption class="ln-video-caption">
+      <span class="ln-status-dot" aria-hidden="true"></span>
+      <span>{caption}</span>
+    </figcaption>
+  )}
+</figure>
+
+<script>
+  function initHeroShowcaseVideos() {
+    const roots = document.querySelectorAll<HTMLElement>('[data-ln-video-root]');
+
+    roots.forEach((root) => {
+      if (root.dataset.bound === 'true') return;
+      root.dataset.bound = 'true';
+
+      const viewport = root.querySelector<HTMLElement>('.ln-video-viewport');
+      const video = root.querySelector<HTMLVideoElement>('[data-ln-video]');
+      const playBtn = root.querySelector<HTMLButtonElement>('[data-ln-play-btn]');
+      const loadingEl = root.querySelector<HTMLElement>('[data-ln-loading]');
+      const errorEl = root.querySelector<HTMLElement>('[data-ln-error]');
+      const retryBtn = root.querySelector<HTMLButtonElement>('[data-ln-retry-btn]');
+
+      if (!viewport || !video || !playBtn || !loadingEl || !errorEl || !retryBtn) return;
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const wantsAutoplay = root.dataset.autoplayMuted === 'true' && !prefersReducedMotion;
+
+      const setState = (state: 'idle' | 'loading' | 'playing' | 'error') => {
+        viewport.dataset.state = state;
+        loadingEl.hidden = state !== 'loading';
+        errorEl.hidden = state !== 'error';
+
+        if (state === 'playing') {
+          playBtn.hidden = true;
+          video.controls = true;
+        } else if (state === 'error') {
+          playBtn.hidden = true;
+          video.controls = false;
+        } else {
+          playBtn.hidden = false;
+          video.controls = false;
+        }
+      };
+
+      const startWithSound = async () => {
+        errorEl.hidden = true;
+        setState('loading');
+
+        try {
+          if (wantsAutoplay && !video.paused) {
+            video.pause();
+            video.currentTime = 0;
+          }
+          video.loop = false;
+          video.muted = false;
+          await video.play();
+          setState('playing');
+        } catch {
+          try {
+            video.muted = true;
+            await video.play();
+            setState('playing');
+          } catch {
+            setState('error');
+          }
+        }
+      };
+
+      playBtn.addEventListener('click', startWithSound);
+
+      retryBtn.addEventListener('click', () => {
+        video.load();
+        startWithSound();
+      });
+
+      video.addEventListener('waiting', () => {
+        if (viewport.dataset.state === 'playing') {
+          loadingEl.hidden = false;
+        }
+      });
+
+      video.addEventListener('playing', () => {
+        loadingEl.hidden = true;
+        if (!video.muted || viewport.dataset.state === 'loading') {
+          setState('playing');
+        }
+      });
+
+      video.addEventListener('ended', () => {
+        video.controls = false;
+        video.currentTime = 0;
+        setState('idle');
+      });
+
+      video.addEventListener('error', () => {
+        setState('error');
+      });
+
+      if (wantsAutoplay) {
+        video.muted = true;
+        video.play().catch(() => {
+          setState('idle');
+        });
+      }
+    });
+  }
+
+  initHeroShowcaseVideos();
+  document.addEventListener('astro:page-load', initHeroShowcaseVideos);
+</script>
+
+<style>
+  .ln-video-showcase {
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .ln-video-showcase.is-portrait {
+    max-width: 336px;
+  }
+
+  .ln-video-showcase.is-landscape {
+    max-width: 560px;
+  }
+
+  .ln-video-bezel {
+    width: 100%;
+    padding: 8px;
+    border-radius: 24px;
+    background-color: #0B1F3A;
+    border: 1px solid rgba(85, 99, 46, 0.45);
+    box-shadow:
+      0 22px 48px -16px rgba(11, 31, 58, 0.28),
+      0 4px 12px -2px rgba(11, 31, 58, 0.12);
+  }
+
+  .ln-video-viewport {
+    position: relative;
+    width: 100%;
+    border-radius: 17px;
+    overflow: hidden;
+    background-color: #071324;
+    border: 1px solid rgba(234, 179, 8, 0.24);
+  }
+
+  .is-portrait .ln-video-viewport {
+    aspect-ratio: 9 / 16;
+  }
+
+  .is-landscape .ln-video-viewport {
+    aspect-ratio: 16 / 9;
+  }
+
+  .ln-video-el {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background-color: #071324;
+  }
+
+  .ln-video-trigger {
+    position: absolute;
+    inset-inline: 14px;
+    bottom: 14px;
+    min-height: 52px;
+    padding: 0.625rem 0.875rem;
+    border-radius: 14px;
+    border: 1px solid rgba(234, 179, 8, 0.55);
+    background-color: rgba(11, 31, 58, 0.92);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 10px 24px -6px rgba(7, 19, 36, 0.65);
+    transition:
+      transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (hover: hover) {
+    .ln-video-trigger:hover {
+      background-color: #102A4C;
+      border-color: #EAB308;
+      transform: translateY(-2px);
+    }
+  }
+
+  .ln-video-trigger:active {
+    transform: scale(0.98);
+  }
+
+  .ln-video-trigger:focus-visible,
+  .ln-retry-btn:focus-visible,
+  .ln-video-el:focus-visible {
+    outline: 3px solid #EAB308;
+    outline-offset: 3px;
+  }
+
+  .ln-trigger-icon {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background-color: #EAB308;
+    color: #0B1F3A;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ln-trigger-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  .ln-trigger-label {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #FFFFFF;
+  }
+
+  .ln-trigger-meta {
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #D6E0EE;
+  }
+
+  .ln-video-loading {
+    position: absolute;
+    top: 14px;
+    inset-inline-start: 14px;
+    padding: 0.375rem 0.75rem;
+    border-radius: 999px;
+    background-color: rgba(11, 31, 58, 0.9);
+    border: 1px solid rgba(234, 179, 8, 0.4);
+    color: #F6F7F2;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    pointer-events: none;
+  }
+
+  .ln-video-loading[hidden],
+  .ln-video-error[hidden],
+  .ln-video-trigger[hidden] {
+    display: none !important;
+  }
+
+  .ln-loading-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background-color: #EAB308;
+    animation: ln-pulse 1.1s ease-in-out infinite;
+  }
+
+  @keyframes ln-pulse {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
+  }
+
+  .ln-video-error {
+    position: absolute;
+    inset: 0;
+    padding: 1.5rem;
+    background-color: rgba(7, 19, 36, 0.94);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.875rem;
+    text-align: center;
+  }
+
+  .ln-error-msg {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: #E2E8F0;
+    max-width: 24ch;
+    text-wrap: pretty;
+  }
+
+  .ln-retry-btn {
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    border: 1px solid #EAB308;
+    background-color: #EAB308;
+    color: #0B1F3A;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .ln-video-caption {
+    margin: 0;
+    max-width: 34ch;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: #3E4C5E;
+    text-align: center;
+    text-wrap: pretty;
+  }
+
+  .ln-status-dot {
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    margin-top: 0.35rem;
+    border-radius: 999px;
+    background-color: #55632E;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ln-video-trigger {
+      transition: none;
+    }
+    .ln-video-trigger:hover,
+    .ln-video-trigger:active {
+      transform: none;
+    }
+    .ln-loading-dot {
+      animation: none;
+      opacity: 1;
+    }
+  }
+</style>
