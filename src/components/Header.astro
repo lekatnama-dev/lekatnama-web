@@ -10,14 +10,12 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
       <img
         class="brand-mark"
         src={SITE.logoPath}
-        alt=""
-        width="38"
-        height="38"
+        alt={SITE.companyName}
+        width="168"
+        height="40"
+        fetchpriority="high"
         decoding="async"
       />
-      <span class="brand-wordmark">
-        <span class="brand-name">{SITE.shortName}</span>
-      </span>
     </a>
 
     <nav class="desktop-nav" aria-label="Navigasi Utama">
@@ -82,20 +80,69 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
   </div>
 </header>
 
+<style>
+  .brand-link {
+    gap: 0;
+    padding-block: 0.25rem;
+    border-radius: var(--radius-sm);
+    transition: opacity 160ms var(--ease-out-expo);
+  }
+
+  @media (hover: hover) {
+    .brand-link:hover {
+      opacity: 0.88;
+    }
+  }
+
+  .brand-mark {
+    height: 36px;
+    width: auto;
+    max-width: min(54vw, 190px);
+    object-fit: contain;
+  }
+
+  @media (min-width: 900px) {
+    .brand-mark {
+      height: 40px;
+      max-width: 210px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brand-link {
+      transition: none;
+    }
+  }
+</style>
+
 <script is:inline>
   (() => {
-    const nav = document.querySelector('[data-mobile-nav]');
-    if (!nav) return;
-    document.addEventListener('click', (e) => {
-      if (nav.hasAttribute('open') && !nav.contains(e.target)) {
-        nav.removeAttribute('open');
-      }
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && nav.hasAttribute('open')) {
-        nav.removeAttribute('open');
-        nav.querySelector('summary')?.focus();
-      }
-    });
+    const initMobileNav = () => {
+      const nav = document.querySelector('[data-mobile-nav]');
+      if (!nav || nav.dataset.bound === 'true') return;
+      nav.dataset.bound = 'true';
+
+      document.addEventListener('click', (e) => {
+        if (nav.hasAttribute('open') && e.target instanceof Node && !nav.contains(e.target)) {
+          nav.removeAttribute('open');
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nav.hasAttribute('open')) {
+          nav.removeAttribute('open');
+          nav.querySelector('summary')?.focus();
+        }
+      });
+
+      nav.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          nav.removeAttribute('open');
+        });
+      });
+    };
+
+    initMobileNav();
+    document.addEventListener('astro:page-load', initMobileNav);
   })();
 </script>
